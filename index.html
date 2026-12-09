@@ -627,7 +627,7 @@
       cursor: pointer;
     }
 
-    /* Confirmación directa solo con número de personas (1 a 6) */
+    /* Confirmación con control de pases por URL (?pases=1 a 6) */
     .rsvp-box {
       max-width: 480px;
       margin: 0 auto;
@@ -643,7 +643,13 @@
       letter-spacing: 0.16em;
       color: var(--bronze);
       font-weight: 600;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
+    }
+
+    .passes-notice {
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
     }
 
     .guests-selector {
@@ -708,60 +714,67 @@
         display: none;
       }
     }
-.welcome-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(250, 245, 242, 0.97);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  text-align: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-.welcome-overlay.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-.welcome-box {
-  max-width: 380px;
-  padding: 36px 24px;
-  border: 1px solid #d4af37;
-  border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-}
-.welcome-sub {
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #8c6d46;
-  margin-bottom: 10px;
-}
-.welcome-title {
-  font-size: 28px;
-  color: #3a2e28;
-  margin: 0 0 12px;
-}
-.welcome-text {
-  font-size: 15px;
-  color: #6b5b52;
-  margin: 0 0 24px;
-}
-.welcome-btn {
-  background: #b8894a;
-  color: #ffffff;
-  border: none;
-  padding: 14px 28px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 999px;
-  cursor: pointer;
-  letter-spacing: 0.5px;
-}
+
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(250, 245, 242, 0.97);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    .welcome-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .welcome-box {
+      max-width: 380px;
+      padding: 36px 24px;
+      border: 1px solid #d4af37;
+      border-radius: 16px;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .welcome-sub {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8c6d46;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 28px;
+      color: #3a2e28;
+      margin: 0 0 12px;
+    }
+
+    .welcome-text {
+      font-size: 15px;
+      color: #6b5b52;
+      margin: 0 0 24px;
+    }
+
+    .welcome-btn {
+      background: #b8894a;
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
   </style>
 </head>
 <body>
@@ -773,6 +786,7 @@
     <button id="enterInviteBtn" class="welcome-btn" type="button">Abrir Invitación</button>
   </div>
 </div>
+
   <!-- Mariposas y destellos ambientales -->
   <div class="ambient-layer" aria-hidden="true">
     <svg class="butterfly b1" viewBox="0 0 64 48" fill="none">
@@ -816,7 +830,7 @@
   </button>
   <audio id="bgAudio" src="musica.mp3" preload="none" loop></audio>
 
-  <!-- Portada (Foto 1 en scroll: 043A3728.jpg) -->
+  <!-- Portada -->
   <header class="hero">
     <div class="hero-bg" role="img" aria-label="Retrato de Alondra Medina Moreno en sus XV Años"></div>
     <div class="hero-card">
@@ -844,7 +858,7 @@
 
   <main class="container">
 
-    <!-- Dedicatoria (Foto 2 en scroll: 043A3716.jpg) -->
+    <!-- Dedicatoria -->
     <section class="section-card reveal" id="dedicatoria">
       <div class="editorial-photo-wrap">
         <img src="043A3716.jpg" alt="Alondra Medina Moreno" />
@@ -884,7 +898,7 @@
       </div>
     </section>
 
-    <!-- Itinerario: Misa (Foto 3 en scroll: 043A3659.jpg) y Recepción (Foto 4 en scroll: 043A3681.jpg) -->
+    <!-- Itinerario: Misa y Recepción -->
     <section class="section-card reveal" id="itinerario">
       <div class="section-header">
         <p class="eyebrow">Acompáñame a celebrar</p>
@@ -929,7 +943,7 @@
       </div>
     </section>
 
-    <!-- Lluvia de Sobres (Foto 5 en scroll: 043A3687.jpg) -->
+    <!-- Lluvia de Sobres -->
     <section class="section-card reveal" id="lluvia-sobres">
       <div class="section-header">
         <p class="eyebrow">Detalle de cariño</p>
@@ -954,7 +968,7 @@
       </div>
     </section>
 
-    <!-- Galería (5 fotografías restantes) -->
+    <!-- Galería -->
     <section class="section-card reveal" id="galeria">
       <div class="section-header">
         <p class="eyebrow">Recuerdos de sesión</p>
@@ -971,7 +985,7 @@
       </div>
     </section>
 
-    <!-- Confirmación por WhatsApp (solo número de 1 a 6 personas + botón) -->
+    <!-- Confirmación por WhatsApp -->
     <section class="section-card reveal" id="confirmacion">
       <div class="section-header">
         <p class="eyebrow">RSVP</p>
@@ -980,7 +994,8 @@
       </div>
 
       <div class="rsvp-box">
-        <span class="guests-label">Número de personas (1 a 6)</span>
+        <span class="guests-label" id="guestsLabel">Número de personas</span>
+        <p class="passes-notice" id="passesNotice"></p>
         <div class="guests-selector" role="group" aria-label="Seleccionar número de personas">
           <button type="button" class="guest-pill active" data-guests="1">1</button>
           <button type="button" class="guest-pill" data-guests="2">2</button>
@@ -991,7 +1006,7 @@
         </div>
 
         <a id="whatsappConfirmBtn" class="btn-primary" target="_blank" rel="noopener noreferrer"
-           href="https://wa.me/5214871458934?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Alondra%20Medina%20Moreno%20para%201%20persona.">
+           href="https://wa.me/5214871434624?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20A%C3%B1os%20de%20Alondra%20Medina%20Moreno%20para%201%20persona.">
           Confirmar Asistencia
         </a>
       </div>
@@ -1010,6 +1025,7 @@
   </div>
 
   <script>
+    // Cuenta regresiva
     const eventDate = new Date("2026-12-26T14:00:00").getTime();
     function updateCountdown() {
       const now = Date.now();
@@ -1026,6 +1042,7 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
+    // Aparición suave al hacer scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -1037,126 +1054,107 @@
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 
-    let selectedGuests = 1;
-    const whatsappBtn = document.getElementById("whatsappConfirmBtn");
-    const pills = document.querySelectorAll(".guest-pill");
+    // Bienvenida y música de fondo
+    const welcomeOverlay = document.getElementById("welcomeOverlay");
+    const enterInviteBtn = document.getElementById("enterInviteBtn");
+    const musicBtn = document.getElementById("musicBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    const bgAudio = document.getElementById("bgAudio");
 
-    function updateWhatsAppLink() {
-      const word = selectedGuests === 1 ? "persona" : "personas";
-      const text = `Hola, confirmo mi asistencia a los XV Años de Alondra Medina Moreno para ${selectedGuests} ${word}.`;
-      whatsappBtn.href = `https://wa.me/5214871434624?text=${encodeURIComponent(text)}`;
+    function setPlayingState(isPlaying) {
+      musicBtn.classList.toggle("playing", isPlaying);
+      musicLabel.textContent = isPlaying ? "Pausar" : "Música";
     }
 
-    pills.forEach((pill) => {
-      pill.addEventListener("click", () => {
-        pills.forEach((p) => p.classList.remove("active"));
-        pill.classList.add("active");
-        selectedGuests = Number(pill.dataset.guests);
-        updateWhatsAppLink();
-      });
+    enterInviteBtn.addEventListener("click", () => {
+      welcomeOverlay.classList.add("hidden");
+      bgAudio.play().then(() => setPlayingState(true)).catch(() => setPlayingState(false));
     });
-    updateWhatsAppLink();
 
+    musicBtn.addEventListener("click", () => {
+      if (bgAudio.paused) {
+        bgAudio.play().then(() => setPlayingState(true)).catch(() => setPlayingState(false));
+      } else {
+        bgAudio.pause();
+        setPlayingState(false);
+      }
+    });
+
+    // Visor ampliado de galería
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
     const lightboxClose = document.getElementById("lightboxClose");
 
     document.querySelectorAll(".gallery-item").forEach((item) => {
       item.addEventListener("click", () => {
-        lightboxImg.src = item.dataset.src;
+        const src = item.getAttribute("data-src");
+        if (!src) return;
+        lightboxImg.src = src;
         lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
       });
     });
 
-    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    function closeLightbox() {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImg.src = "";
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) lightbox.classList.remove("open");
+      if (e.target === lightbox) closeLightbox();
     });
 
-    const musicBtn = document.getElementById("musicBtn");
-    const musicLabel = document.getElementById("musicLabel");
-    const bgAudio = document.getElementById("bgAudio");
+    // Control de pases por URL (?pases=1 a 6)
+    const params = new URLSearchParams(window.location.search);
+    const rawPases = params.get("pases");
+    const parsedPases = rawPases ? parseInt(rawPases, 10) : NaN;
+    const hasCustomLimit = !Number.isNaN(parsedPases) && parsedPases >= 1 && parsedPases <= 6;
+    const maxAllowedGuests = hasCustomLimit ? parsedPases : 6;
 
-    let isPlaying = false;
-    let synthCtx = null;
-    let synthTimer = null;
-    let noteIndex = 0;
+    const pills = document.querySelectorAll(".guest-pill");
+    const passesNotice = document.getElementById("passesNotice");
+    const guestsLabel = document.getElementById("guestsLabel");
+    const whatsappBtn = document.getElementById("whatsappConfirmBtn");
 
-    const melodyNotes = [
-      261.63, 329.63, 392.00, 493.88,
-      440.00, 392.00, 329.63, 293.66,
-      349.23, 440.00, 523.25, 440.00,
-      392.00, 329.63, 293.66, 261.63
-    ];
-
-    function playSynthStep() {
-      if (!synthCtx) return;
-      const now = synthCtx.currentTime;
-      const freq = melodyNotes[noteIndex % melodyNotes.length];
-      noteIndex++;
-
-      const osc = synthCtx.createOscillator();
-      const gain = synthCtx.createGain();
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(freq, now);
-
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.85);
-
-      osc.connect(gain);
-      gain.connect(synthCtx.destination);
-      osc.start(now);
-      osc.stop(now + 0.9);
-    }
-
-    function startSynth() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
-      if (!synthCtx) synthCtx = new AudioContextClass();
-      if (synthCtx.state === "suspended") synthCtx.resume();
-      playSynthStep();
-      synthTimer = setInterval(playSynthStep, 680);
-    }
-
-    function stopSynth() {
-      if (synthTimer) {
-        clearInterval(synthTimer);
-        synthTimer = null;
-      }
-    }
-
-    musicBtn.addEventListener("click", async () => {
-      if (!isPlaying) {
-        isPlaying = true;
-        musicBtn.classList.add("playing");
-        musicLabel.textContent = "Pausar";
-        try {
-          await bgAudio.play();
-        } catch (err) {
-        }
-      } else {
-        isPlaying = false;
-        musicBtn.classList.remove("playing");
-        musicLabel.textContent = "Música";
-        bgAudio.pause();
+    pills.forEach((pill) => {
+      const val = parseInt(pill.getAttribute("data-guests"), 10);
+      if (val > maxAllowedGuests) {
+        pill.style.display = "none";
       }
     });
-const welcomeOverlay = document.getElementById("welcomeOverlay");
-const enterInviteBtn = document.getElementById("enterInviteBtn");
 
-if (enterInviteBtn && welcomeOverlay) {
-  enterInviteBtn.addEventListener("click", () => {
-    welcomeOverlay.classList.add("hidden");
-    if (typeof bgAudio !== "undefined" && bgAudio) {
-      bgAudio.play().then(() => {
-        isPlaying = true;
-        if (musicBtn) musicBtn.classList.add("playing");
-        if (musicLabel) musicLabel.textContent = "Pausar";
-      }).catch(() => {});
+    if (hasCustomLimit) {
+      const paseWord = maxAllowedGuests === 1 ? "pase reservado" : "pases reservados";
+      guestsLabel.textContent = "Selecciona cuántas personas asistirán";
+      passesNotice.textContent = `Invitación con ${maxAllowedGuests} ${paseWord}.`;
+    } else {
+      guestsLabel.textContent = "Número de personas (1 a 6)";
+      passesNotice.textContent = "";
     }
-  });
-}
+
+    let selectedGuests = 1;
+
+    function updateWhatsAppLink() {
+      const word = selectedGuests === 1 ? "persona" : "personas";
+      const suffix = hasCustomLimit ? ` (de ${maxAllowedGuests} asignados)` : "";
+      const text = `Hola, confirmo mi asistencia a los XV Años de Alondra Medina Moreno para ${selectedGuests} ${word}${suffix}.`;
+      whatsappBtn.href = `https://wa.me/5214871434624?text=${encodeURIComponent(text)}`;
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const val = parseInt(pill.getAttribute("data-guests"), 10);
+        if (val > maxAllowedGuests) return;
+        pills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedGuests = val;
+        updateWhatsAppLink();
+      });
+    });
+
+    updateWhatsAppLink();
   </script>
 </body>
 </html>
